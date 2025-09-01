@@ -1,0 +1,64 @@
+/* style.css */
+
+body {
+    font-family: Arial, sans-serif;
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: darkblue;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #aaa;
+    color: green; /* default text color */
+}
+
+/* Top heading yellow */
+h1 {
+    color: yellow;
+}
+
+/* Labels for weight and height white */
+label {
+    color:palegreen;
+}
+
+/* Inputs and button styling */
+input, button {
+    font-size: 1rem;
+    padding: 8px;
+    margin: 6px 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Main button styles */
+button {
+    background-color: blue; /* blue button */
+    color: yellow;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Button hover effect */
+button:hover {
+    background-color: yellow; /* yellow hover */
+    color: blue;
+}
+
+/* Result message with green background */
+.result {
+    margin-top: 20px;
+    padding: 12px;
+    background-color: #4CAF50; /* a nice green */
+    border-radius: 6px;
+    font-weight: bold;
+    color: white;
+
+    /* For fade-out transition */
+    opacity: 1;
+    transition: opacity 1s ease-out;
+}
+
+.result.fade-out {
+    opacity: 0;
+}

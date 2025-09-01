@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>BMI Calculator</title>
+    <link rel="stylesheet" href="{% static 'calculator/style.css' %}">
+</head>
+<body>
+    <h1>BMI Calculator</h1>
+    <form method="POST" novalidate>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Calculate BMI</button>
+    </form>
+
+    {% if bmi %}
+        <div class="result">
+            Your BMI is {{ bmi }} — {{ category }}
+        </div>
+    {% endif %}
+
+    <script>
+      window.addEventListener('DOMContentLoaded', (event) => {
+        const result = document.querySelector('.result');
+        if (result) {
+          setTimeout(() => {
+            result.classList.add('fade-out');
+          }, 3000);
+          setTimeout(() => {
+            if (result.parentNode) {
+              result.parentNode.removeChild(result);
+            }
+          }, 4000);
+        }
+      });
+    </script>
+</body>
+</html>
